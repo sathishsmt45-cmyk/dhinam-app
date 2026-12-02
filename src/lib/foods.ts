@@ -1,0 +1,57 @@
+import type { Food } from '../types'
+
+/** Approximate home-cooked portions. Figures are guides, not lab values. */
+export const FOODS: Food[] = [
+  food('idli', 'Idli', 'இட்லி', '1 piece', '1 எண்', 40, 2, 8, 0.3),
+  food('dosa', 'Dosa', 'தோசை', '1 plain', '1 தோசை', 120, 3, 18, 4),
+  food('masala-dosa', 'Masala dosa', 'மசாலா தோசை', '1', '1', 250, 6, 32, 10),
+  food('rice', 'Cooked rice', 'சாதம்', '1 cup', '1 கப்', 206, 4, 45, 0.4),
+  food('chapati', 'Chapati', 'சப்பாத்தி', '1', '1', 80, 3, 15, 1),
+  food('roti', 'Roti', 'ரொட்டி', '1', '1', 70, 2.5, 14, 0.5),
+  food('sambar', 'Sambar', 'சாம்பார்', '1 cup', '1 கப்', 110, 5, 14, 3),
+  food('rasam', 'Rasam', 'ரசம்', '1 cup', '1 கப்', 45, 2, 7, 1),
+  food('dal', 'Dal', 'பருப்பு', '1 cup', '1 கப்', 150, 9, 22, 3),
+  food('chicken-curry', 'Chicken curry', 'சிக்கன் கறி', '1 cup', '1 கப்', 240, 22, 6, 14),
+  food('fish-curry', 'Fish curry', 'மீன் குழம்பு', '1 cup', '1 கப்', 190, 18, 5, 11),
+  food('veg-curry', 'Vegetable curry', 'காய்கறி குழம்பு', '1 cup', '1 கப்', 130, 3, 12, 8),
+  food('egg', 'Boiled egg', 'வேகவைத்த முட்டை', '1', '1', 78, 6, 0.6, 5),
+  food('omelette', 'Omelette', 'ஆம்லெட்', '2 eggs', '2 முட்டை', 180, 12, 1, 14),
+  food('banana', 'Banana', 'வாழைப்பழம்', '1 medium', '1', 105, 1.3, 27, 0.4),
+  food('apple', 'Apple', 'ஆப்பிள்', '1', '1', 95, 0.5, 25, 0.3),
+  food('poha', 'Poha', 'போஹா', '1 plate', '1 தட்டு', 250, 5, 42, 7),
+  food('upma', 'Upma', 'உப்புமா', '1 plate', '1 தட்டு', 210, 5, 32, 7),
+  food('pongal', 'Pongal', 'பொங்கல்', '1 plate', '1 தட்டு', 280, 8, 42, 9),
+  food('paratha', 'Paratha', 'பராட்டா', '1', '1', 180, 4, 24, 8),
+  food('curd-rice', 'Curd rice', 'தயிர் சாதம்', '1 cup', '1 கப்', 220, 6, 36, 6),
+  food('curd', 'Curd', 'தயிர்', '1 cup', '1 கப்', 100, 6, 8, 5),
+  food('paneer', 'Paneer', 'பன்னீர்', '100 g', '100 கி', 265, 18, 4, 20),
+  food('milk', 'Milk', 'பால்', '1 glass', '1 டம்ளர்', 150, 8, 12, 8),
+  food('tea', 'Tea with milk', 'டீ', '1 cup', '1 கப்', 45, 1.5, 6, 1.5),
+  food('coffee', 'Filter coffee', 'காபி', '1 cup', '1 கப்', 70, 2, 8, 3),
+  food('buttermilk', 'Buttermilk', 'மோர்', '1 glass', '1 டம்ளர்', 40, 2, 4, 1.5),
+  food('biryani', 'Biryani', 'பிரியாணி', '1 plate', '1 தட்டு', 480, 18, 62, 16),
+  food('samosa', 'Samosa', 'சமோசா', '1', '1', 260, 4, 28, 15),
+  food('vada', 'Medu vada', 'வடை', '1', '1', 140, 4, 14, 7),
+  food('idiyappam', 'Idiyappam', 'இடியாப்பம்', '2 pieces', '2', 120, 2, 26, 0.5),
+  food('puttu', 'Puttu', 'புட்டு', '1 cup', '1 கப்', 180, 3, 38, 2),
+  food('appam', 'Appam', 'ஆப்பம்', '1', '1', 120, 2, 20, 3),
+  food('chicken-breast', 'Chicken breast', 'சிக்கன் மார்பு', '100 g', '100 கி', 165, 31, 0, 3.6),
+  food('oats', 'Oats', 'ஓட்ஸ்', '40 g dry', '40 கி', 150, 5, 27, 3),
+  food('peanuts', 'Peanuts', 'வேர்க்கடலை', '30 g', '30 கி', 170, 7, 5, 14),
+  food('sprouts', 'Sprouts', 'முளைகட்டிய பயறு', '1 cup', '1 கப்', 80, 6, 12, 1),
+  food('maggi', 'Instant noodles', 'நூடுல்ஸ்', '1 pack', '1 பாக்கெட்', 350, 7, 48, 14),
+]
+
+function food(
+  id: string,
+  name: string,
+  nameTa: string,
+  serving: string,
+  servingTa: string,
+  calories: number,
+  protein: number,
+  carbs: number,
+  fat: number,
+): Food {
+  return { id, name, nameTa, serving, servingTa, calories, protein, carbs, fat, custom: false }
+}
