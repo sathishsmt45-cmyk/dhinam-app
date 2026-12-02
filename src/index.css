@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --shell: #e4ddd0;
+  --paper: #f6f3ec;
+  --card: #fffcf8;
+  --ink: #1c1915;
+  --muted: #655e55;
+  --line: #e3dcd0;
+  --accent: #9a3412;
+  --accent-fg: #fffdf8;
+  --accent-soft: #f6e4d6;
+  --teal: #145c48;
+  --teal-fg: #f4fffb;
+  --teal-soft: #e3f3ee;
+  --good: #176b3e;
+  --bad: #9f2a22;
+  --warn: #8a5a00;
+}
+
+.dark {
+  color-scheme: dark;
+  --shell: #0c0b09;
+  --paper: #141311;
+  --card: #1e1c18;
+  --ink: #f4efe6;
+  --muted: #c3b9ad;
+  --line: #3a342c;
+  --accent: #f0a06a;
+  --accent-fg: #1c1915;
+  --accent-soft: #3a2a20;
+  --teal: #8fd9c8;
+  --teal-fg: #10241f;
+  --teal-soft: #1a2e28;
+  --good: #9ddead;
+  --bad: #ffb4ab;
+  --warn: #f0c36a;
+}
+
+@theme inline {
+  --font-sans: "Outfit", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Noto Sans Tamil", ui-serif, Georgia, serif;
+  --color-shell: var(--shell);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-teal: var(--teal);
+  --color-teal-fg: var(--teal-fg);
+  --color-teal-soft: var(--teal-soft);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--shell);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sheet-rise {
+  animation: rise 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-rise {
+    animation: none;
+  }
+}
