@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useInstallPrompt } from '../components/install'
+import { PinSettings } from '../components/PinSettings'
 import { ConfirmDialog } from '../components/Sheet'
 import { Button, Card, PageHeader, SectionLabel, Segmented, TextField } from '../components/ui'
 import { buildBackup } from '../lib/backup'
@@ -111,6 +112,8 @@ export function Settings() {
         <p className="text-xs text-muted">{store.t('sampleHelp')}</p>
       </Card>
 
+      <PinSettings />
+
       <SectionLabel>{store.t('installTitle')}</SectionLabel>
       <Card className="mb-4">
         <p className="text-sm leading-relaxed text-muted">{store.t('pwaReady')} {store.t('noAccount')}</p>
@@ -168,6 +171,7 @@ export function Settings() {
             meals: store.meals,
             customFoods: store.customFoods,
             settings: store.settings,
+            extra: store.extra,
           }))
           void store.importBackup(incoming)
           setConfirm(null)

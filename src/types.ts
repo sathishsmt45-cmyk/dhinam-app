@@ -1,3 +1,4 @@
+import type { Extra } from './lib/extra'
 export type Priority = 'low' | 'medium' | 'high'
 export type TxType = 'income' | 'expense'
 export type MealSlot = 'breakfast' | 'lunch' | 'snacks' | 'dinner'
@@ -52,6 +53,12 @@ export interface Debt {
   total: number
   paid: number
   note: string
+  /** Planned monthly payment (EMI). */
+  monthly?: number
+  /** Yearly interest rate in percent. */
+  ratePct?: number
+  /** Day of the month (1-28) the payment is due. */
+  dueDay?: number
   createdAt: string
   sample?: boolean
 }
@@ -86,10 +93,8 @@ export interface Exercise {
   track: Track
   met?: number
   kcalPerRep?: number
-  /** Verified YouTube video id for built-in exercises. */
-  videoId?: string
-  /** Optional link a user adds to a custom exercise. */
-  videoUrl?: string
+  /** Custom exercises only: demo picture or GIF, as a data URL (uploaded) or an image link. */
+  demoImage?: string
   custom: boolean
 }
 
@@ -207,6 +212,7 @@ export interface AppState {
   meals: Meal[]
   customFoods: Food[]
   settings: Settings
+  extra: Extra
 }
 
 export interface BackupFile {

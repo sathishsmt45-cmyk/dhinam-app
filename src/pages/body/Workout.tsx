@@ -23,7 +23,8 @@ import { parseNonNegative, parseOptionalNumber } from '../../lib/numbers'
 import { formatPlanItem, getPlan, planDay, PLANS } from '../../lib/plans'
 import { go, pathFor, type WorkoutView } from '../../lib/route'
 import { useStore } from '../../lib/store'
-import { ExerciseVideoButton } from '../../components/ExerciseVideo'
+import { DemoImageField } from '../../components/DemoImageField'
+import { ExerciseDemoButton } from '../../components/ExerciseDemo'
 import type { Exercise, Muscle, Track, WorkoutEntry } from '../../types'
 
 const DAY_KEYS = ['sunFull', 'monFull', 'tueFull', 'wedFull', 'thuFull', 'friFull', 'satFull'] as const
@@ -224,7 +225,7 @@ function Today({
                   {exercise && <p className="text-xs leading-relaxed text-muted">{exercise.tip}</p>}
                   {exercise && (
                     <div className="mt-1.5">
-                      <ExerciseVideoButton exercise={exercise} />
+                      <ExerciseDemoButton exercise={exercise} />
                     </div>
                   )}
                 </li>
@@ -368,7 +369,7 @@ function Library({
             </div>
             <p className="mt-2 text-sm leading-relaxed text-muted">{exercise.tip}</p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <ExerciseVideoButton exercise={exercise} />
+              <ExerciseDemoButton exercise={exercise} />
               {exercise.custom && (
                 <button type="button" className="text-sm font-medium text-accent" onClick={() => onEdit(exercise)}>
                   {store.t('edit')}
@@ -508,7 +509,7 @@ function WorkoutForm({
         ))}
       </SelectField>
       {exercise && <p className="text-sm leading-relaxed text-muted">{exercise.tip}</p>}
-      {exercise && <ExerciseVideoButton exercise={exercise} />}
+      {exercise && <ExerciseDemoButton exercise={exercise} />}
       <TextField label={store.t('date')} type="date" value={when} onChange={setWhen} />
       <div className="grid grid-cols-2 gap-3">
         <TextField label={store.t('setsLabel')} value={sets} onChange={setSets} inputMode="decimal" />
@@ -554,7 +555,7 @@ function ExerciseForm({
   const [track, setTrack] = useState<Track>(exercise?.track ?? 'reps')
   const [met, setMet] = useState(exercise?.met ? String(exercise.met) : '')
   const [perRep, setPerRep] = useState(exercise?.kcalPerRep ? String(exercise.kcalPerRep) : '')
-  const [videoUrl, setVideoUrl] = useState(exercise?.videoUrl ?? '')
+  const [demoImage, setDemoImage] = useState(exercise?.demoImage ?? '')
   const [error, setError] = useState('')
   return (
     <form
@@ -577,7 +578,7 @@ function ExerciseForm({
             track,
             met: metN ?? (track === 'reps' ? undefined : 4),
             kcalPerRep: repN ?? (track === 'duration' ? undefined : 0.4),
-            videoUrl: videoUrl.trim() || undefined,
+            demoImage: demoImage.trim() || undefined,
           },
           exercise?.id,
         )
@@ -594,7 +595,7 @@ function ExerciseForm({
         ))}
       </SelectField>
       <TextArea label={store.t('shortTip')} value={tip} onChange={setTip} />
-      <TextField label={store.t('videoUrlLabel')} value={videoUrl} onChange={setVideoUrl} placeholder="https://youtu.be/..." hint={store.t('videoUrlHint')} />
+      <DemoImageField value={demoImage} onChange={setDemoImage} />
       <div>
         <p className="mb-1.5 text-sm font-medium">{store.t('tracking')}</p>
         <Segmented
