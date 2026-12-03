@@ -59,7 +59,7 @@ function TabBar() {
               aria-current={active ? 'page' : undefined}
               className={cn(
                 'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium',
-                active ? 'text-accent' : 'text-muted',
+                active ? 'bg-accent-soft text-accent' : 'text-muted',
               )}
             >
               <Icon className="h-5 w-5" strokeWidth={active ? 2.4 : 1.8} />

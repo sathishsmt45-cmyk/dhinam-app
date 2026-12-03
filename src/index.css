@@ -4,45 +4,49 @@
 
 :root {
   color-scheme: light;
-  --shell: #e4ddd0;
-  --paper: #f6f3ec;
-  --card: #fffcf8;
-  --ink: #1c1915;
-  --muted: #655e55;
-  --line: #e3dcd0;
-  --accent: #9a3412;
-  --accent-fg: #fffdf8;
-  --accent-soft: #f6e4d6;
-  --teal: #145c48;
-  --teal-fg: #f4fffb;
-  --teal-soft: #e3f3ee;
-  --good: #176b3e;
-  --bad: #9f2a22;
-  --warn: #8a5a00;
+  --shell: #e4defb;
+  --paper: #f6f4ff;
+  --card: #ffffff;
+  --ink: #1b1340;
+  --muted: #565080;
+  --line: #ddd7f4;
+  --accent: #4b2bd4;
+  --accent-fg: #ffffff;
+  --accent-soft: #e8e2ff;
+  --pop: #c8331c;
+  --pop-fg: #ffffff;
+  --pop-soft: #ffe6df;
+  --good: #0b7a47;
+  --bad: #c0182f;
+  --warn: #9a5b00;
+  --brand-from: #4b2bd4;
+  --brand-to: #7a3ff0;
 }
 
 .dark {
   color-scheme: dark;
-  --shell: #0c0b09;
-  --paper: #141311;
-  --card: #1e1c18;
-  --ink: #f4efe6;
-  --muted: #c3b9ad;
-  --line: #3a342c;
-  --accent: #f0a06a;
-  --accent-fg: #1c1915;
-  --accent-soft: #3a2a20;
-  --teal: #8fd9c8;
-  --teal-fg: #10241f;
-  --teal-soft: #1a2e28;
-  --good: #9ddead;
-  --bad: #ffb4ab;
-  --warn: #f0c36a;
+  --shell: #060416;
+  --paper: #0f0c29;
+  --card: #1a1646;
+  --ink: #f2efff;
+  --muted: #bab3e8;
+  --line: #342d78;
+  --accent: #a99bff;
+  --accent-fg: #0f0c29;
+  --accent-soft: #2c2570;
+  --pop: #ff8f70;
+  --pop-fg: #2a0b04;
+  --pop-soft: #43203d;
+  --good: #6fe3a4;
+  --bad: #ff8d9a;
+  --warn: #ffd166;
+  --brand-from: #a99bff;
+  --brand-to: #c9bcff;
 }
 
 @theme inline {
   --font-sans: "Outfit", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", "Noto Sans Tamil", ui-serif, Georgia, serif;
+  --font-display: "Outfit", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
   --color-shell: var(--shell);
   --color-paper: var(--paper);
   --color-card: var(--card);
@@ -52,9 +56,9 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
-  --color-teal: var(--teal);
-  --color-teal-fg: var(--teal-fg);
-  --color-teal-soft: var(--teal-soft);
+  --color-pop: var(--pop);
+  --color-pop-fg: var(--pop-fg);
+  --color-pop-soft: var(--pop-soft);
   --color-good: var(--good);
   --color-bad: var(--bad);
   --color-warn: var(--warn);
@@ -86,6 +90,15 @@ textarea {
 ::selection {
   background: var(--accent-soft);
   color: var(--ink);
+}
+
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.bg-brand {
+  background-image: linear-gradient(135deg, var(--brand-from), var(--brand-to));
 }
 
 .nums {

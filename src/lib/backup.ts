@@ -242,6 +242,7 @@ function asExercise(value: unknown): Exercise | null {
     track: tracks.find((item) => item === row.track) ?? 'either',
     met: maybeNum(row.met) ?? undefined,
     kcalPerRep: maybeNum(row.kcalPerRep) ?? undefined,
+    videoUrl: typeof row.videoUrl === 'string' && row.videoUrl.trim() ? row.videoUrl.trim() : undefined,
     custom: true,
   }
 }

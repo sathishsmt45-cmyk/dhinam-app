@@ -12,12 +12,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-accent text-accent-fg',
+        primary: 'bg-brand text-accent-fg',
         secondary: 'bg-accent-soft text-accent',
-        teal: 'bg-teal text-teal-fg',
+        pop: 'bg-pop text-pop-fg',
         outline: 'border border-line bg-card text-ink',
         ghost: 'bg-transparent text-ink',
-        danger: 'bg-[#9f2a22] text-white',
+        danger: 'bg-bad text-white dark:text-[#2a0509]',
       },
       size: {
         md: 'h-11 px-4 text-[15px]',
@@ -86,14 +86,14 @@ export function Empty({ title, body, action }: { title: string; body?: string; a
 export function Bar({
   value,
   max = 100,
-  tone = 'teal',
+  tone = 'pop',
 }: {
   value: number
   max?: number
-  tone?: 'teal' | 'accent' | 'bad'
+  tone?: 'pop' | 'accent' | 'bad'
 }) {
   const pct = max <= 0 ? 0 : Math.max(0, Math.min(100, (value / max) * 100))
-  const color = tone === 'accent' ? 'bg-accent' : tone === 'bad' ? 'bg-[#9f2a22]' : 'bg-teal'
+  const color = tone === 'accent' ? 'bg-accent' : tone === 'bad' ? 'bg-bad' : 'bg-pop'
   return (
     <div className="h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
       <div className={cn('h-full rounded-full', color)} style={{ width: `${pct}%` }} />
@@ -256,7 +256,7 @@ export function SwitchField({
         id={id}
         checked={checked}
         onCheckedChange={onCheckedChange}
-        className="relative h-7 w-12 shrink-0 rounded-full bg-line data-[state=checked]:bg-teal"
+        className="relative h-7 w-12 shrink-0 rounded-full bg-line data-[state=checked]:bg-pop"
       >
         <Switch.Thumb className="block h-6 w-6 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-[22px]" />
       </Switch.Root>
