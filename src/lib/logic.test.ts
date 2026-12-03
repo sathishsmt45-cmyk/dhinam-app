@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { parseBackup } from './backup'
+import { buildBackup, parseBackup } from './backup'
+import { monthsToPayoff, sleepHours, tradeStats, makeLock, checkPin, normalizeExtra, englishStreak, paymentForMonths } from './extra'
 import { debtSummary, estimateCalories, entryMinutes, habitStreak, monthTotals, taskInToday, workoutStreak } from './calc'
 import { addDays, istHour, todayISO, weekday } from './dates'
 import { EXERCISES } from './exercises'
@@ -136,3 +137,40 @@ describe('backup', () => {
     expect(state?.categories.some((category) => category.id === 'debt-emi')).toBe(true)
   })
 })
+
+describe('new features', () => {
+  it('estimates debt payoff with and without interest', () => {
+    expect(monthsToPayoff(12000, 1000, 0)).toBe(12)
+    expect(monthsToPayoff(50000, 5000, 12)).toBe(11)
+    expect(monthsToPayoff(100000, 500, 24)).toBeNull()
+    expect(paymentForMonths(12000, 12, 0)).toBe(1000)
+  })
+
+  it('summarises trades', () => {
+    const mk = (pnl: number) => ({ id: String(pnl), date: '2026-12-01', instrument: 'X', side: 'buy' as const, entry: 1, exit: 2, pnl, reason: '', notes: '', createdAt: '2026-12-01T00:00:00Z' })
+    const stats = tradeStats([mk(500), mk(-300), mk(200)])
+    expect(stats.total).toBe(400)
+    expect(stats.winRate).toBe(67)
+  })
+
+  it('counts sleep across midnight and the speaking streak', () => {
+    expect(sleepHours('23:00', '06:30')).toBe(7.5)
+    expect(englishStreak([{ date: '2026-12-02', spokenDone: true }, { date: '2026-12-01', spokenDone: true }] as never, '2026-12-03')).toBe(2)
+  })
+
+  it('hashes the PIN and keeps it out of backups', async () => {
+    const lock = await makeLock('1234')
+    expect(await checkPin(lock, '1234')).toBe(true)
+    expect(await checkPin(lock, '4321')).toBe(false)
+    const extra = { ...normalizeExtra({ trades: [mk()] }), lock }
+    const file = buildBackup({ ...(parseBackup({ app: 'dhinam', version: 1, data: {} })!), extra })
+    expect(file.data.extra.lock).toBeNull()
+    const back = parseBackup(JSON.parse(JSON.stringify(file)))
+    expect(back?.extra.trades).toHaveLength(1)
+    expect(back?.extra.lock).toBeNull()
+  })
+})
+
+function mk() {
+  return { id: 't1', date: '2026-12-01', instrument: 'EURUSD', side: 'buy', entry: 1, exit: 2, pnl: 10, reason: 'r', notes: '', createdAt: '2026-12-01T00:00:00Z' }
+}
