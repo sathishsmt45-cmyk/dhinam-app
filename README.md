@@ -62,3 +62,15 @@ After the first online open, the service worker keeps the app shell available of
 - **GitHub Pages.** Publish `dist`. For a project site (`https://user.github.io/repo/`), set `base` in `vite.config.ts` to `'/repo/'` and set the manifest `start_url` and `scope` to the same path.
 
 The PWA needs HTTPS, which all three provide.
+
+## Exercise demos
+
+Demos work offline and need no video site. Twelve exercises use two-frame photos from
+[free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense / public domain), bundled as small
+images. The other six (burpees, cycling, yoga, pike push-ups, jumping jacks, calf raises) are animated SVG
+stick figures drawn for this app. Custom exercises can use an uploaded image/GIF or an image link.
+
+## Privacy note
+
+All data stays in your browser. The optional PIN lock hides the app from casual snoopers; it does not encrypt
+your data and is not included in backup files. Web reminders work best while the app is open or installed.
