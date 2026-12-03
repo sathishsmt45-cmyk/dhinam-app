@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the Dhinam app icon: a progress ring on ink."""
+"""Draw the Dhinam app icon: a coral progress ring with a lime knob on deep indigo."""
 import math
 import struct
 import zlib
@@ -28,10 +28,10 @@ def blend(top, bottom, cover):
 
 
 def draw(size: int) -> list[bytearray]:
-    bg = (28, 25, 21, 255)
-    accent = (232, 137, 74)
-    track = (58, 52, 44)
-    knob = (125, 206, 192)
+    bg = (31, 18, 102, 255)
+    accent = (255, 122, 89)
+    track = (78, 62, 168)
+    knob = (198, 244, 80)
     cx = cy = (size - 1) / 2
     radius = size * 0.30
     stroke = size * 0.055
