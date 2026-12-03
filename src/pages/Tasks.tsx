@@ -97,7 +97,7 @@ export function Tasks() {
                   onClick={() => void store.toggleTask(task.id)}
                   className={cn(
                     'mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border',
-                    checked ? 'border-teal bg-teal text-teal-fg' : 'border-line bg-paper',
+                    checked ? 'border-pop bg-pop text-pop-fg' : 'border-line bg-paper',
                   )}
                 >
                   {checked && <Check className="h-4 w-4" />}

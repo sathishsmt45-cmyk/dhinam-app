@@ -110,7 +110,7 @@ export function Money() {
                       </div>
                     </button>
                     {left > 0 && (
-                      <Button className="mt-3 w-full" variant="teal" size="sm" onClick={() => setPayDebt(item)}>
+                      <Button className="mt-3 w-full" variant="pop" size="sm" onClick={() => setPayDebt(item)}>
                         {store.t('logPayment')}
                       </Button>
                     )}

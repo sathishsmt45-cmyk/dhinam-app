@@ -77,7 +77,7 @@ export function Home() {
               {store.debts.length > 1 ? ` · ${store.tf('acrossDebts', { n: store.debts.length })}` : ` · ${store.debts[0]?.name}`}
             </p>
             <div className="mt-3">
-              <Bar value={debt.pct} tone="teal" />
+              <Bar value={debt.pct} tone="pop" />
             </div>
             <p className="mt-2 text-sm">{store.t('debtHint')}</p>
           </>

@@ -33,7 +33,7 @@ export function Activity() {
         <p className="mt-1 font-display text-4xl nums">{steps.toLocaleString('en-IN')}</p>
         <p className="mt-1 text-sm text-muted">{store.tf('stepsOf', { value: steps.toLocaleString('en-IN'), goal: store.settings.stepGoal.toLocaleString('en-IN') })}</p>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-line">
-          <div className="h-full rounded-full bg-teal" style={{ width: `${Math.min(100, (steps / store.settings.stepGoal) * 100)}%` }} />
+          <div className="h-full rounded-full bg-pop" style={{ width: `${Math.min(100, (steps / store.settings.stepGoal) * 100)}%` }} />
         </div>
         <p className="mt-3 text-sm text-muted">{store.t('stepsLead')}</p>
         <div className="mt-3 flex gap-2">
@@ -61,11 +61,11 @@ export function Activity() {
         <p className="mt-1 font-display text-4xl nums">{waterText(water)}</p>
         <p className="mt-1 text-sm text-muted">{store.tf('waterOf', { value: waterText(water), goal: waterText(store.settings.waterGoalMl) })}</p>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-line">
-          <div className="h-full rounded-full bg-teal" style={{ width: `${Math.min(100, (water / store.settings.waterGoalMl) * 100)}%` }} />
+          <div className="h-full rounded-full bg-pop" style={{ width: `${Math.min(100, (water / store.settings.waterGoalMl) * 100)}%` }} />
         </div>
         <p className="mt-3 text-sm text-muted">{store.t('waterLead')}</p>
         <div className="mt-3 flex gap-2">
-          <Button variant="teal" className="flex-1" onClick={() => void store.addWaterMl(today, 250)}>{store.t('add250')}</Button>
+          <Button variant="pop" className="flex-1" onClick={() => void store.addWaterMl(today, 250)}>{store.t('add250')}</Button>
           <Button variant="outline" className="flex-1" onClick={() => void store.addWaterMl(today, 500)}>{store.t('add500')}</Button>
         </div>
         <div className="mt-3 flex gap-2">
