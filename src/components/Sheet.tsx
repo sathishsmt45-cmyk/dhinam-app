@@ -19,7 +19,7 @@ export function Sheet({
   return (
     <Dialog.Root open={open} onOpenChange={(next) => { if (!next) onClose() }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#1c1915]/45" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0f0c29]/60" />
         <Dialog.Content className="sheet-rise fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92dvh] w-full max-w-[520px] flex-col rounded-t-3xl border border-line bg-card shadow-2xl">
           <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-line" />
           <div className="flex items-start justify-between gap-3 px-4 pb-2 pt-3">
@@ -61,7 +61,7 @@ export function ConfirmDialog({
   return (
     <Dialog.Root open={open} onOpenChange={(next) => { if (!next) onClose() }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#1c1915]/45" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0f0c29]/60" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[min(92vw,400px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-line bg-card p-5">
           <Dialog.Title className="font-display text-2xl leading-none">{title}</Dialog.Title>
           <Dialog.Description className="mt-2 text-sm leading-relaxed text-muted">{body}</Dialog.Description>

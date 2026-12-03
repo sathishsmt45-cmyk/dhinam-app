@@ -26,12 +26,12 @@ class ChartBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
-const PIE = ['#9a3412', '#145c48', '#2458a6', '#8a5a00', '#6b4c9a', '#3d6b4f', '#b4532a', '#1c1915']
+const PIE = ['#4b2bd4', '#e8512f', '#0f9d8a', '#f2a516', '#8f5cf6', '#2f6fe0', '#d6368a', '#7b7aa3']
 
 export function chartColors(dark: boolean) {
   return dark
-    ? { grid: '#3a342c', text: '#c3b9ad', ink: '#f4efe6', accent: '#f0a06a', teal: '#8fd9c8', card: '#1e1c18' }
-    : { grid: '#e3dcd0', text: '#655e55', ink: '#1c1915', accent: '#9a3412', teal: '#145c48', card: '#fffcf8' }
+    ? { grid: '#342d78', text: '#bab3e8', ink: '#f2efff', accent: '#a99bff', pop: '#ff8f70', good: '#6fe3a4', card: '#1a1646' }
+    : { grid: '#ddd7f4', text: '#565080', ink: '#1b1340', accent: '#4b2bd4', pop: '#cf3a20', good: '#12a36b', card: '#ffffff' }
 }
 
 export function MoneyBars({
@@ -55,7 +55,7 @@ export function MoneyBars({
           <XAxis dataKey="label" tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} width={32} tickFormatter={compactRupee} />
           <Tooltip contentStyle={tipStyle(colors)} />
-          <Bar dataKey="income" name={income} fill={colors.teal} radius={[6, 6, 0, 0]} maxBarSize={18} />
+          <Bar dataKey="income" name={income} fill={colors.good} radius={[6, 6, 0, 0]} maxBarSize={18} />
           <Bar dataKey="expense" name={expense} fill={colors.accent} radius={[6, 6, 0, 0]} maxBarSize={18} />
         </BarChart>
       </ResponsiveContainer>
@@ -104,7 +104,7 @@ export function WeightLine({
           <XAxis dataKey="label" tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis domain={['dataMin - 1', 'dataMax + 1']} tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} width={36} />
           <Tooltip contentStyle={tipStyle(colors)} />
-          <ReferenceLine y={goal} stroke={colors.teal} strokeDasharray="4 4" label={{ value: goalLabel, fill: colors.teal, fontSize: 11 }} />
+          <ReferenceLine y={goal} stroke={colors.pop} strokeDasharray="4 4" label={{ value: goalLabel, fill: colors.pop, fontSize: 11 }} />
           <Line type="monotone" dataKey="kg" name="kg" stroke={colors.accent} strokeWidth={2.5} dot={{ r: 3, fill: colors.accent }} />
         </LineChart>
       </ResponsiveContainer>
@@ -134,7 +134,7 @@ export function CalorieBars({
           <XAxis dataKey="label" tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} width={36} />
           <Tooltip contentStyle={tipStyle(colors)} />
-          <ReferenceLine y={goal} stroke={colors.teal} strokeDasharray="4 4" label={{ value: goalLabel, fill: colors.teal, fontSize: 11 }} />
+          <ReferenceLine y={goal} stroke={colors.pop} strokeDasharray="4 4" label={{ value: goalLabel, fill: colors.pop, fontSize: 11 }} />
           <Bar dataKey="calories" name="kcal" fill={colors.accent} radius={[6, 6, 0, 0]} maxBarSize={22} />
         </BarChart>
       </ResponsiveContainer>
@@ -166,7 +166,7 @@ export function WorkoutBars({
           <YAxis yAxisId="ses" orientation="right" allowDecimals={false} tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} width={24} />
           <Tooltip contentStyle={tipStyle(colors)} />
           <Bar yAxisId="min" dataKey="minutes" name={minutes} fill={colors.accent} radius={[6, 6, 0, 0]} maxBarSize={16} />
-          <Bar yAxisId="ses" dataKey="sessions" name={sessions} fill={colors.teal} radius={[6, 6, 0, 0]} maxBarSize={16} />
+          <Bar yAxisId="ses" dataKey="sessions" name={sessions} fill={colors.pop} radius={[6, 6, 0, 0]} maxBarSize={16} />
         </BarChart>
       </ResponsiveContainer>
     </div>

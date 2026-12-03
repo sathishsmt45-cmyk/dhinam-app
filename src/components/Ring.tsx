@@ -28,7 +28,7 @@ export function Ring({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={over ? '#9f2a22' : 'var(--accent)'}
+          stroke={over ? 'var(--bad)' : 'var(--accent)'}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={`${circ * pct} ${circ}`}
