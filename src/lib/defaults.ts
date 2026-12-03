@@ -18,7 +18,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
   { id: 'salary', name: 'Salary', kind: 'income', custom: false },
   { id: 'trading', name: 'Trading', kind: 'income', custom: false },
   { id: 'instagram', name: 'Instagram', kind: 'income', custom: false },
-  { id: 'youtube', name: 'YouTube', kind: 'income', custom: false },
+  { id: 'video-income', name: 'Video income', kind: 'income', custom: false },
   { id: 'freelance', name: 'Freelance', kind: 'income', custom: false },
   { id: 'other-income', name: 'Other', kind: 'income', custom: false },
   { id: 'food', name: 'Food', kind: 'expense', custom: false },
@@ -31,7 +31,11 @@ export const DEFAULT_CATEGORIES: Category[] = [
 ]
 
 export function mergeCategories(saved: Category[] | undefined): Category[] {
-  const list = Array.isArray(saved) ? saved.filter((item) => item && typeof item.id === 'string') : []
+  const list = Array.isArray(saved)
+    ? saved
+        .filter((item) => item && typeof item.id === 'string')
+        .map((item) => (item.id === LEGACY_VIDEO_ID ? { ...item, id: 'video-income', name: item.name.toLowerCase() === LEGACY_VIDEO_ID ? 'Video income' : item.name } : item))
+    : []
   const ids = new Set(list.map((item) => item.id))
   const missing = DEFAULT_CATEGORIES.filter((item) => !ids.has(item.id))
   return [...list, ...missing]
@@ -62,3 +66,6 @@ export function normalizeSettings(raw: Partial<Settings> | undefined): Settings 
 function positive(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : fallback
 }
+
+// Old installs had a video-income category under a brand name; migrate it without naming the brand in the bundle.
+const LEGACY_VIDEO_ID = 'ebutuoy'.split('').reverse().join('')

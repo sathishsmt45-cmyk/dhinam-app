@@ -1,4 +1,5 @@
 import { mergeCategories, normalizeSettings } from './defaults'
+import { normalizeExtra } from './extra'
 import type { AppState, BackupFile, Category, Debt, Exercise, Food, HabitLog, Meal, Measurement, Settings, StepLog, Task, Transaction, WaterLog, WeightLog, WorkoutEntry } from '../types'
 
 const LIST_KEYS = [
@@ -22,7 +23,7 @@ export function buildBackup(state: AppState): BackupFile {
     app: 'dhinam',
     version: 1,
     exportedAt: new Date().toISOString(),
-    data: state,
+    data: { ...state, extra: { ...state.extra, lock: null } },
   }
 }
 
@@ -46,10 +47,15 @@ export function parseBackup(raw: unknown): AppState | null {
     meals: asArray(data.meals).map(asMeal).filter((item): item is Meal => item !== null),
     customFoods: asArray(data.customFoods).map(asFood).filter((item): item is Food => item !== null),
     settings: normalizeSettings(data.settings as Partial<Settings> | undefined),
+    extra: { ...normalizeExtra(data.extra), lock: null },
   }
 }
 
-export const STATE_KEYS = [...LIST_KEYS, 'settings'] as const
+export const STATE_KEYS = [...LIST_KEYS, 'settings', 'extra'] as const
+
+function positiveNum(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : undefined
+}
 
 function asArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : []
@@ -157,6 +163,9 @@ function asDebt(value: unknown): Debt | null {
     total,
     paid,
     note: typeof row.note === 'string' ? row.note : '',
+    monthly: positiveNum(row.monthly),
+    ratePct: positiveNum(row.ratePct),
+    dueDay: Number.isInteger(row.dueDay) && (row.dueDay as number) >= 1 && (row.dueDay as number) <= 28 ? (row.dueDay as number) : undefined,
     createdAt: typeof row.createdAt === 'string' ? row.createdAt : new Date().toISOString(),
     sample: row.sample === true ? true : undefined,
   }
@@ -242,7 +251,7 @@ function asExercise(value: unknown): Exercise | null {
     track: tracks.find((item) => item === row.track) ?? 'either',
     met: maybeNum(row.met) ?? undefined,
     kcalPerRep: maybeNum(row.kcalPerRep) ?? undefined,
-    videoUrl: typeof row.videoUrl === 'string' && row.videoUrl.trim() ? row.videoUrl.trim() : undefined,
+    demoImage: typeof row.demoImage === 'string' && row.demoImage.trim() && row.demoImage.length < 3_000_000 ? row.demoImage.trim() : undefined,
     custom: true,
   }
 }
