@@ -86,6 +86,10 @@ export interface Exercise {
   track: Track
   met?: number
   kcalPerRep?: number
+  /** Verified YouTube video id for built-in exercises. */
+  videoId?: string
+  /** Optional link a user adds to a custom exercise. */
+  videoUrl?: string
   custom: boolean
 }
 

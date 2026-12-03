@@ -23,6 +23,7 @@ import { parseNonNegative, parseOptionalNumber } from '../../lib/numbers'
 import { formatPlanItem, getPlan, planDay, PLANS } from '../../lib/plans'
 import { go, pathFor, type WorkoutView } from '../../lib/route'
 import { useStore } from '../../lib/store'
+import { ExerciseVideoButton } from '../../components/ExerciseVideo'
 import type { Exercise, Muscle, Track, WorkoutEntry } from '../../types'
 
 const DAY_KEYS = ['sunFull', 'monFull', 'tueFull', 'wedFull', 'thuFull', 'friFull', 'satFull'] as const
@@ -196,11 +197,11 @@ function Today({
                 className={cn(
                   'flex flex-col items-center rounded-xl border px-1 py-2 text-[11px] font-medium',
                   active ? 'border-accent' : 'border-line',
-                  rest ? 'bg-paper text-muted' : 'bg-teal-soft text-teal',
+                  rest ? 'bg-paper text-muted' : 'bg-pop-soft text-pop',
                 )}
               >
                 {store.t(DAY_KEYS[day])}
-                <span className={cn('mt-1 h-2 w-2 rounded-full', rest ? 'bg-line' : 'bg-teal')} />
+                <span className={cn('mt-1 h-2 w-2 rounded-full', rest ? 'bg-line' : 'bg-pop')} />
               </button>
             )
           })}
@@ -221,12 +222,17 @@ function Today({
                   <p className="font-medium">{exercise ? displayExercise(exercise, lang) : item.exerciseId}</p>
                   <p className="text-sm text-muted">{formatPlanItem(item)}</p>
                   {exercise && <p className="text-xs leading-relaxed text-muted">{exercise.tip}</p>}
+                  {exercise && (
+                    <div className="mt-1.5">
+                      <ExerciseVideoButton exercise={exercise} />
+                    </div>
+                  )}
                 </li>
               )
             })}
           </ul>
           {sessionDone ? (
-            <p className="mt-4 text-sm font-medium text-teal">{store.t('alreadyLogged')}</p>
+            <p className="mt-4 text-sm font-medium text-pop">{store.t('alreadyLogged')}</p>
           ) : (
             <Button className="mt-4 w-full" onClick={() => plan && void store.logPlanSession(plan.id, date)}>
               {store.t('logSession')}
@@ -361,11 +367,14 @@ function Library({
               </Button>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-muted">{exercise.tip}</p>
-            {exercise.custom && (
-              <button type="button" className="mt-2 text-sm font-medium text-accent" onClick={() => onEdit(exercise)}>
-                {store.t('edit')}
-              </button>
-            )}
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <ExerciseVideoButton exercise={exercise} />
+              {exercise.custom && (
+                <button type="button" className="text-sm font-medium text-accent" onClick={() => onEdit(exercise)}>
+                  {store.t('edit')}
+                </button>
+              )}
+            </div>
           </Card>
         ))}
       </div>
@@ -391,7 +400,7 @@ function Plans({ onLogged }: { onLogged: () => void }) {
                   {lang === 'ta' ? plan.levelTa : plan.level} · {store.tf('restCount', { n: rest })}
                 </p>
               </div>
-              {active && <span className="rounded-full bg-teal-soft px-2 py-1 text-xs font-semibold text-teal">{store.t('active')}</span>}
+              {active && <span className="rounded-full bg-pop-soft px-2 py-1 text-xs font-semibold text-pop">{store.t('active')}</span>}
             </div>
             <p className="mt-2 text-sm leading-relaxed text-muted">{lang === 'ta' ? plan.blurbTa : plan.blurb}</p>
             <ul className="mt-3 flex flex-col gap-1.5 text-sm">
@@ -499,6 +508,7 @@ function WorkoutForm({
         ))}
       </SelectField>
       {exercise && <p className="text-sm leading-relaxed text-muted">{exercise.tip}</p>}
+      {exercise && <ExerciseVideoButton exercise={exercise} />}
       <TextField label={store.t('date')} type="date" value={when} onChange={setWhen} />
       <div className="grid grid-cols-2 gap-3">
         <TextField label={store.t('setsLabel')} value={sets} onChange={setSets} inputMode="decimal" />
@@ -544,6 +554,7 @@ function ExerciseForm({
   const [track, setTrack] = useState<Track>(exercise?.track ?? 'reps')
   const [met, setMet] = useState(exercise?.met ? String(exercise.met) : '')
   const [perRep, setPerRep] = useState(exercise?.kcalPerRep ? String(exercise.kcalPerRep) : '')
+  const [videoUrl, setVideoUrl] = useState(exercise?.videoUrl ?? '')
   const [error, setError] = useState('')
   return (
     <form
@@ -566,6 +577,7 @@ function ExerciseForm({
             track,
             met: metN ?? (track === 'reps' ? undefined : 4),
             kcalPerRep: repN ?? (track === 'duration' ? undefined : 0.4),
+            videoUrl: videoUrl.trim() || undefined,
           },
           exercise?.id,
         )
@@ -582,6 +594,7 @@ function ExerciseForm({
         ))}
       </SelectField>
       <TextArea label={store.t('shortTip')} value={tip} onChange={setTip} />
+      <TextField label={store.t('videoUrlLabel')} value={videoUrl} onChange={setVideoUrl} placeholder="https://youtu.be/..." hint={store.t('videoUrlHint')} />
       <div>
         <p className="mb-1.5 text-sm font-medium">{store.t('tracking')}</p>
         <Segmented
