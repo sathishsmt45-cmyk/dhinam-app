@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
-export type Tab = 'home' | 'tasks' | 'money' | 'body' | 'food' | 'settings'
+export type Tab = 'home' | 'tasks' | 'money' | 'body' | 'food' | 'more' | 'settings'
+export type MoreView = 'hub' | 'trading' | 'english' | 'sleep' | 'report' | 'reminders'
 export type BodyView = 'workout' | 'measure' | 'activity'
 export type WorkoutView = 'today' | 'library' | 'plans'
 
@@ -8,9 +9,11 @@ export interface Route {
   tab: Tab
   body: BodyView
   workout: WorkoutView
+  more: MoreView
 }
 
-const TABS = new Set<Tab>(['home', 'tasks', 'money', 'body', 'food', 'settings'])
+const TABS = new Set<Tab>(['home', 'tasks', 'money', 'body', 'food', 'more', 'settings'])
+const MORE = new Set<MoreView>(['trading', 'english', 'sleep', 'report', 'reminders'])
 const BODY = new Set<BodyView>(['workout', 'measure', 'activity'])
 const WORK = new Set<WorkoutView>(['today', 'library', 'plans'])
 
@@ -22,11 +25,13 @@ export function parseHash(hash: string): Route {
   const body = second && BODY.has(second as BodyView) ? (second as BodyView) : 'workout'
   const third = parts[2]
   const workout = third && WORK.has(third as WorkoutView) ? (third as WorkoutView) : 'today'
-  return { tab: parts.length === 0 ? 'home' : tab, body, workout }
+  const more = tab === 'more' && second && MORE.has(second as MoreView) ? (second as MoreView) : 'hub'
+  return { tab: parts.length === 0 ? 'home' : tab, body, workout, more }
 }
 
 export function pathFor(tab: Tab, body: BodyView = 'workout', workout: WorkoutView = 'today'): string {
   if (tab === 'home') return '#/'
+  if (tab === 'more') return '#/more'
   if (tab !== 'body') return `#/${tab}`
   if (body === 'workout') return `#/body/workout/${workout}`
   return `#/body/${body}`

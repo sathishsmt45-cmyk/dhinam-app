@@ -1,5 +1,8 @@
 import { useState } from 'react'
+import { BudgetCard } from '../components/BudgetCard'
 import { MoneyBars, SpendPie } from '../components/Charts'
+import { DebtInsights } from '../components/DebtInsights'
+import { useX } from '../lib/i18nExtra'
 import { ConfirmDialog, Sheet } from '../components/Sheet'
 import {
   Bar,
@@ -20,13 +23,14 @@ import { debtSummary, expenseByCategory, monthSeries, monthTotals } from '../lib
 import { monthKey, todayISO } from '../lib/dates'
 import { formatDay, formatMonth, inr, shortMonth } from '../lib/format'
 import { useStore } from '../lib/store'
-import { parsePositive } from '../lib/numbers'
+import { parseOptionalNumber, parsePositive } from '../lib/numbers'
 import type { Debt, Transaction, TxType } from '../types'
 
 type Filter = 'all' | 'income' | 'expense'
 
 export function Money() {
   const store = useStore()
+  const x = useX()
   const today = todayISO()
   const [month, setMonth] = useState(monthKey(today))
   const [filter, setFilter] = useState<Filter>('all')
@@ -77,6 +81,9 @@ export function Money() {
         />
       </div>
 
+      <SectionLabel>{x('budgets')}</SectionLabel>
+      <BudgetCard month={month} />
+
       <SectionLabel>{store.t('debt')}</SectionLabel>
       <Card className="mb-4">
         <p className="text-sm text-muted">{store.t('debtLead')}</p>
@@ -109,6 +116,7 @@ export function Money() {
                         <Bar value={pct} />
                       </div>
                     </button>
+                    <DebtInsights debt={item} />
                     {left > 0 && (
                       <Button className="mt-3 w-full" variant="pop" size="sm" onClick={() => setPayDebt(item)}>
                         {store.t('logPayment')}
@@ -321,6 +329,10 @@ function DebtForm({ debt, onClose, onDelete }: { debt: Debt | null; onClose: () 
   const [total, setTotal] = useState(debt ? String(debt.total) : '')
   const [paid, setPaid] = useState(debt ? String(debt.paid) : '0')
   const [note, setNote] = useState(debt?.note ?? '')
+  const [monthly, setMonthly] = useState(debt?.monthly ? String(debt.monthly) : '')
+  const [rate, setRate] = useState(debt?.ratePct ? String(debt.ratePct) : '')
+  const [dueDay, setDueDay] = useState(debt?.dueDay ? String(debt.dueDay) : '')
+  const x = useX()
   const [error, setError] = useState('')
   return (
     <form
@@ -337,13 +349,30 @@ function DebtForm({ debt, onClose, onDelete }: { debt: Debt | null; onClose: () 
           setError(store.t('needAmount'))
           return
         }
-        void store.saveDebt({ name, total: totalN, paid: paidN, note }, debt?.id)
+        const monthlyN = parseOptionalNumber(monthly)
+        const rateN = parseOptionalNumber(rate)
+        const dayN = parseOptionalNumber(dueDay)
+        void store.saveDebt(
+          {
+            name,
+            total: totalN,
+            paid: paidN,
+            note,
+            monthly: monthlyN && monthlyN > 0 ? monthlyN : undefined,
+            ratePct: rateN && rateN > 0 ? rateN : undefined,
+            dueDay: dayN && Number.isInteger(dayN) && dayN >= 1 && dayN <= 28 ? dayN : undefined,
+          },
+          debt?.id,
+        )
         onClose()
       }}
     >
       <TextField label={store.t('debtName')} value={name} onChange={setName} placeholder={store.t('creditorPh')} />
       <TextField label={store.t('totalAmount')} value={total} onChange={setTotal} inputMode="decimal" />
       <TextField label={store.t('alreadyPaid')} value={paid} onChange={setPaid} inputMode="decimal" />
+      <TextField label={x('monthlyPay')} value={monthly} onChange={setMonthly} inputMode="decimal" hint={x('monthlyPayHint')} />
+      <TextField label={x('ratePct')} value={rate} onChange={setRate} inputMode="decimal" hint={x('ratePctHint')} />
+      <TextField label={x('dueDay')} value={dueDay} onChange={setDueDay} inputMode="numeric" hint={x('dueDayHint')} />
       {error && <FieldError>{error}</FieldError>}
       <TextArea label={store.t('note')} value={note} onChange={setNote} />
       <Button type="submit" className="w-full">{store.t('save')}</Button>

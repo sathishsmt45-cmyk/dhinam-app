@@ -3,6 +3,7 @@ import { buildBackup, parseBackup } from './backup'
 import { kvGet, kvSet } from './db'
 import { mergeCategories, normalizeSettings, DEFAULT_CATEGORIES, DEFAULT_SETTINGS } from './defaults'
 import { downloadJson } from './download'
+import { EMPTY_EXTRA, normalizeExtra, type Extra } from './extra'
 import { EXERCISES } from './exercises'
 import { FOODS } from './foods'
 import { fill, translate, type LangKey } from './i18n'
@@ -50,7 +51,9 @@ interface StoreValue extends AppState {
   t: (key: LangKey) => string
   tf: (key: LangKey, vars: Record<string, string | number>) => string
   dismissFlash: () => void
+  showFlash: (message: string) => void
   setSettings: (patch: Partial<Settings>, message?: string) => Promise<void>
+  saveExtra: (patch: Partial<Extra>, message?: string) => Promise<void>
   saveTask: (draft: TaskDraft, id?: string) => Promise<void>
   deleteTask: (id: string) => Promise<void>
   toggleTask: (id: string) => Promise<void>
@@ -101,6 +104,7 @@ const EMPTY: AppState = {
   meals: [],
   customFoods: [],
   settings: DEFAULT_SETTINGS,
+  extra: EMPTY_EXTRA,
 }
 
 const StoreContext = createContext<StoreValue | null>(null)
@@ -183,6 +187,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     async (patch: Partial<Settings>, message?: string) => {
       const settings = normalizeSettings({ ...stateRef.current.settings, ...patch })
       await write({ settings }, message)
+    },
+    [write],
+  )
+
+  const saveExtra = useCallback(
+    async (patch: Partial<Extra>, message?: string) => {
+      const extra = normalizeExtra({ ...stateRef.current.extra, ...patch })
+      await write({ extra }, message)
     },
     [write],
   )
@@ -572,7 +584,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         say('importBad')
         return false
       }
-      await write(parsed, translate(stateRef.current.settings.lang, 'imported'))
+      await write({ ...parsed, extra: { ...parsed.extra, lock: stateRef.current.extra.lock } }, translate(stateRef.current.settings.lang, 'imported'))
       return true
     },
     [say, write],
@@ -617,6 +629,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ...EMPTY,
         categories: DEFAULT_CATEGORIES,
         settings,
+        extra: { ...EMPTY_EXTRA, lock: stateRef.current.extra.lock, reminders: stateRef.current.extra.reminders },
       },
       translate(settings.lang, 'wiped'),
     )
@@ -640,7 +653,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       t,
       tf,
       dismissFlash: () => setFlash(null),
+      showFlash: (message: string) => setFlash(message),
       setSettings,
+      saveExtra,
       saveTask,
       deleteTask,
       toggleTask,
@@ -687,6 +702,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       t,
       tf,
       setSettings,
+      saveExtra,
       saveTask,
       deleteTask,
       toggleTask,
@@ -743,7 +759,7 @@ export function waterOn(logs: WaterLog[], date: string): number {
 }
 
 async function loadFromDb(): Promise<AppState> {
-  const [tasks, habitLogs, transactions, savedCategories, debts, weights, measurements, workouts, customExercises, steps, water, meals, customFoods, savedSettings] =
+  const [tasks, habitLogs, transactions, savedCategories, debts, weights, measurements, workouts, customExercises, steps, water, meals, customFoods, savedSettings, savedExtra] =
     await Promise.all([
       kvGet<Task[]>('tasks'),
       kvGet<HabitLog[]>('habitLogs'),
@@ -759,6 +775,7 @@ async function loadFromDb(): Promise<AppState> {
       kvGet<Meal[]>('meals'),
       kvGet<Food[]>('customFoods'),
       kvGet<Settings>('settings'),
+      kvGet<unknown>('extra'),
     ])
   const categories = mergeCategories(Array.isArray(savedCategories) ? savedCategories : [])
   const settings = normalizeSettings(savedSettings)
@@ -779,6 +796,7 @@ async function loadFromDb(): Promise<AppState> {
     meals: Array.isArray(meals) ? meals : [],
     customFoods: Array.isArray(customFoods) ? customFoods : [],
     settings,
+    extra: normalizeExtra(savedExtra),
   }
 }
 
