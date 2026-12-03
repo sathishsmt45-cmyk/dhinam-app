@@ -10,6 +10,7 @@ export const EXERCISES: Exercise[] = [
     track: 'reps',
     kcalPerRep: 0.45,
     met: 3.8,
+    videoId: 'IODxDxX7oi4',
     custom: false,
   },
   {
@@ -21,6 +22,7 @@ export const EXERCISES: Exercise[] = [
     track: 'reps',
     kcalPerRep: 0.5,
     met: 5,
+    videoId: 'gcNh17Ckjgg',
     custom: false,
   },
   {
@@ -32,6 +34,7 @@ export const EXERCISES: Exercise[] = [
     track: 'reps',
     kcalPerRep: 1,
     met: 8,
+    videoId: 'eGo4IYlbE5g',
     custom: false,
   },
   {
@@ -42,6 +45,7 @@ export const EXERCISES: Exercise[] = [
     tip: 'Forearms under shoulders, ribs tucked, glutes tight. Do not let the hips sag or pike up.',
     track: 'duration',
     met: 3.3,
+    videoId: '6LqqeBtFn9M',
     custom: false,
   },
   {
@@ -53,6 +57,7 @@ export const EXERCISES: Exercise[] = [
     track: 'reps',
     kcalPerRep: 0.5,
     met: 5,
+    videoId: '1cS-6KsJW9g',
     custom: false,
   },
   {
@@ -64,6 +69,7 @@ export const EXERCISES: Exercise[] = [
     track: 'reps',
     kcalPerRep: 1.1,
     met: 8,
+    videoId: 'xQdyIrSSFnE',
     custom: false,
   },
   {
@@ -74,6 +80,7 @@ export const EXERCISES: Exercise[] = [
     tip: 'Short quiet steps under your hips. Keep a pace where you can still speak in short sentences.',
     track: 'duration',
     met: 8.3,
+    videoId: 'u5EMsxkfswA',
     custom: false,
   },
   {
@@ -84,6 +91,7 @@ export const EXERCISES: Exercise[] = [
     tip: 'Soft jumps on the balls of the feet. Turn the rope with the wrists, not the shoulders.',
     track: 'duration',
     met: 11,
+    videoId: 'u3zgHI8QnqE',
     custom: false,
   },
   {
@@ -94,6 +102,7 @@ export const EXERCISES: Exercise[] = [
     tip: 'Steady cadence, light grip, knees pointing forward. Add time before you add speed.',
     track: 'duration',
     met: 7.5,
+    videoId: 'hPcR6MQ5dJo',
     custom: false,
   },
   {
@@ -104,6 +113,7 @@ export const EXERCISES: Exercise[] = [
     tip: 'Brisk enough to feel warm, arms swinging. A walk counts, including on rest days if you want one.',
     track: 'duration',
     met: 3.8,
+    videoId: 'nmvVfgrExAg',
     custom: false,
   },
   {
@@ -114,6 +124,7 @@ export const EXERCISES: Exercise[] = [
     tip: 'Breathe through the nose and move slowly. Stop before a stretch becomes pain.',
     track: 'duration',
     met: 2.5,
+    videoId: 'z-fJTXyLxlc',
     custom: false,
   },
   {
@@ -125,6 +136,7 @@ export const EXERCISES: Exercise[] = [
     track: 'reps',
     kcalPerRep: 0.55,
     met: 4,
+    videoId: 'lIZ_C4VJnmc',
     custom: false,
   },
   {
@@ -136,6 +148,7 @@ export const EXERCISES: Exercise[] = [
     track: 'reps',
     kcalPerRep: 0.35,
     met: 3.5,
+    videoId: 'PhTDzR0TpZs',
     custom: false,
   },
   {
@@ -147,6 +160,7 @@ export const EXERCISES: Exercise[] = [
     track: 'either',
     kcalPerRep: 0.2,
     met: 7,
+    videoId: 'nGaXj3kkmrU',
     custom: false,
   },
   {
@@ -158,6 +172,7 @@ export const EXERCISES: Exercise[] = [
     track: 'either',
     kcalPerRep: 0.15,
     met: 8,
+    videoId: 'cnyTQDSE884',
     custom: false,
   },
   {
@@ -168,6 +183,7 @@ export const EXERCISES: Exercise[] = [
     tip: 'Low back stays down. Curl the ribs toward the hips and exhale as you lift.',
     track: 'reps',
     kcalPerRep: 0.25,
+    videoId: 'MKmrqcoCZ-M',
     custom: false,
   },
   {
@@ -178,6 +194,7 @@ export const EXERCISES: Exercise[] = [
     tip: 'Lie face down, lift chest and legs a little, hold a second, then lower with control.',
     track: 'reps',
     kcalPerRep: 0.3,
+    videoId: 'J9zXkxUAfUA',
     custom: false,
   },
   {
@@ -188,10 +205,58 @@ export const EXERCISES: Exercise[] = [
     tip: 'Rise onto the balls of the feet, pause, and lower slowly. Hold a wall if you need balance.',
     track: 'reps',
     kcalPerRep: 0.2,
+    videoId: 'nnPGrBLNlaw',
     custom: false,
   },
 ]
 
 export function exerciseById(list: Exercise[], id: string): Exercise | undefined {
   return list.find((item) => item.id === id)
+}
+
+const YT_ID = /^[A-Za-z0-9_-]{11}$/
+
+/** Pull a YouTube video id out of a pasted link, or null when it is not a YouTube link. */
+export function youtubeIdFromUrl(raw: string | undefined): string | null {
+  const text = (raw ?? '').trim()
+  if (!text) return null
+  if (YT_ID.test(text)) return text
+  try {
+    const url = new URL(/^https?:\/\//i.test(text) ? text : `https://${text}`)
+    const host = url.hostname.replace(/^www\.|^m\./, '')
+    let id: string | null = null
+    if (host === 'youtu.be') id = url.pathname.split('/')[1] ?? null
+    else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+      if (url.pathname === '/watch') id = url.searchParams.get('v')
+      else {
+        const [, kind, value] = url.pathname.split('/')
+        if (kind === 'shorts' || kind === 'embed' || kind === 'live') id = value ?? null
+      }
+    }
+    return id && YT_ID.test(id) ? id : null
+  } catch {
+    return null
+  }
+}
+
+export function youtubeSearchUrl(exercise: Pick<Exercise, 'name'>): string {
+  const query = encodeURIComponent(`how to do ${exercise.name} proper form`).replace(/%20/g, '+')
+  return `https://www.youtube.com/results?search_query=${query}`
+}
+
+export interface ExerciseVideoInfo {
+  /** Embeddable YouTube id, when we have a real one. */
+  embedId: string | null
+  /** Where the "Open on YouTube" link goes. */
+  openUrl: string
+  /** True when openUrl is only a YouTube search, not a specific video. */
+  isSearch: boolean
+}
+
+export function videoInfo(exercise: Exercise): ExerciseVideoInfo {
+  const embedId = exercise.videoId ?? youtubeIdFromUrl(exercise.videoUrl)
+  if (embedId) return { embedId, openUrl: `https://www.youtube.com/watch?v=${embedId}`, isSearch: false }
+  const custom = exercise.videoUrl?.trim()
+  if (custom && /^https?:\/\//i.test(custom)) return { embedId: null, openUrl: custom, isSearch: false }
+  return { embedId: null, openUrl: youtubeSearchUrl(exercise), isSearch: true }
 }

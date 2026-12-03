@@ -161,7 +161,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const dark = theme === 'dark' || (theme === 'system' && media.matches)
       document.documentElement.classList.toggle('dark', dark)
       setResolvedDark(dark)
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#141311' : '#f6f3ec')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f0c29' : '#f6f4ff')
       try {
         localStorage.setItem('dhinam-theme', theme)
       } catch {

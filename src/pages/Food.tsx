@@ -68,7 +68,7 @@ export function FoodPage() {
             <p className="text-sm font-medium">{store.t('water')}</p>
             <p className="text-sm text-muted">{waterText(water)} / {waterText(store.settings.waterGoalMl)}</p>
           </div>
-          <Button size="sm" variant="teal" onClick={() => void store.addWaterMl(date, 250)}>
+          <Button size="sm" variant="pop" onClick={() => void store.addWaterMl(date, 250)}>
             {store.t('add250')}
           </Button>
         </div>
