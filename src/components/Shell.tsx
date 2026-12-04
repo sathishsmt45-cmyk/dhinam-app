@@ -1,4 +1,4 @@
-import { Dumbbell, House, IndianRupee, ListChecks, UtensilsCrossed } from 'lucide-react'
+import { Dumbbell, House, IndianRupee, LayoutGrid, ListChecks, UtensilsCrossed } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
 import { pathFor, useRoute, type Tab } from '../lib/route'
@@ -10,6 +10,7 @@ const TABS: { id: Tab; icon: typeof House }[] = [
   { id: 'money', icon: IndianRupee },
   { id: 'body', icon: Dumbbell },
   { id: 'food', icon: UtensilsCrossed },
+  { id: 'more', icon: LayoutGrid },
 ]
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -43,6 +44,7 @@ function TabBar() {
     money: t('money'),
     body: t('body'),
     food: t('food'),
+    more: t('more'),
     settings: t('settings'),
   }
   return (

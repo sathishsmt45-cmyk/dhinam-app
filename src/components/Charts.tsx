@@ -174,6 +174,65 @@ export function WorkoutBars({
   )
 }
 
+export function EquityChart({ data, dark, label }: { data: { n: number; total: number }[]; dark: boolean; label: string }) {
+  const colors = chartColors(dark)
+  return (
+    <ChartBoundary>
+    <div className="h-48">
+      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 192 }}>
+        <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+          <CartesianGrid stroke={colors.grid} vertical={false} />
+          <XAxis dataKey="n" tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} width={40} tickFormatter={compactRupee} />
+          <Tooltip contentStyle={tipStyle(colors)} />
+          <ReferenceLine y={0} stroke={colors.text} strokeDasharray="4 4" />
+          <Line type="monotone" dataKey="total" name={label} stroke={colors.accent} strokeWidth={2.5} dot={{ r: 3, fill: colors.accent }} />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+    </ChartBoundary>
+  )
+}
+
+export function SleepBars({ data, dark, goal, goalLabel }: { data: { label: string; hours: number }[]; dark: boolean; goal: number; goalLabel: string }) {
+  const colors = chartColors(dark)
+  return (
+    <ChartBoundary>
+    <div className="h-48">
+      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 192 }}>
+        <BarChart data={data} margin={{ top: 8, right: 0, left: 0, bottom: 0 }}>
+          <CartesianGrid stroke={colors.grid} vertical={false} />
+          <XAxis dataKey="label" tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis domain={[0, 12]} tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} width={28} />
+          <Tooltip contentStyle={tipStyle(colors)} />
+          <ReferenceLine y={goal} stroke={colors.pop} strokeDasharray="4 4" label={{ value: goalLabel, fill: colors.pop, fontSize: 11 }} />
+          <Bar dataKey="hours" name="h" fill={colors.accent} radius={[6, 6, 0, 0]} maxBarSize={22} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+    </ChartBoundary>
+  )
+}
+
+export function DailyBars({ data, dark, name }: { data: { label: string; value: number }[]; dark: boolean; name: string }) {
+  const colors = chartColors(dark)
+  return (
+    <ChartBoundary>
+    <div className="h-40">
+      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 160 }}>
+        <BarChart data={data} margin={{ top: 8, right: 0, left: 0, bottom: 0 }}>
+          <CartesianGrid stroke={colors.grid} vertical={false} />
+          <XAxis dataKey="label" tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fill: colors.text, fontSize: 11 }} axisLine={false} tickLine={false} width={32} tickFormatter={compactRupee} />
+          <Tooltip contentStyle={tipStyle(colors)} />
+          <Bar dataKey="value" name={name} fill={colors.accent} radius={[6, 6, 0, 0]} maxBarSize={22} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+    </ChartBoundary>
+  )
+}
+
 function compactRupee(value: number): string {
   const n = Number(value)
   if (!Number.isFinite(n)) return ''

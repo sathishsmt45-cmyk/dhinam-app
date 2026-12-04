@@ -8,9 +8,13 @@ import { formatFull, inr, trimNum, waterText } from '../lib/format'
 import { getPlan, planDay } from '../lib/plans'
 import { go, pathFor } from '../lib/route'
 import { stepsOn, useStore, waterOn } from '../lib/store'
+import { useX } from '../lib/i18nExtra'
+import { buildNudges } from '../lib/nudges'
 
 export function Home() {
   const store = useStore()
+  const x = useX()
+  const nudges = buildNudges(store)
   const today = todayISO()
   const hour = istHour()
   const greeting =
@@ -58,6 +62,21 @@ export function Home() {
           </IconButton>
         </div>
       </div>
+
+      {nudges.length > 0 && (
+        <Card className="mb-3 border-pop/40 bg-pop-soft">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pop">{x('nudgesTitle')}</p>
+          <ul className="mt-2 flex flex-col gap-1.5">
+            {nudges.slice(0, 5).map((n) => (
+              <li key={n.id}>
+                <a href={n.href} className="text-sm font-medium underline-offset-2 hover:underline">
+                  {x(n.key, n.vars)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
 
       <Card className="mb-3 border-accent/30 bg-accent-soft">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{store.t('debtFirst')}</p>
